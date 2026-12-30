@@ -1,0 +1,85 @@
+<!-- account-management.html  —  รายการบัญชี admin แถววาดจาก GET /accounts ด้วย js/account-management.js ทำตาม wireframe -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Account Management | SAITOR Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/account-management.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a href="admin-catalog.html">Catalog</a></li>
+        <li><a href="product-management.html">Product</a></li>
+        <li><a class="active" aria-current="page" href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main id="account-management-page" class="account-page">
+    <div class="page-header">
+      <h1>Account Management</h1>
+      <a class="btn" href="account-add.html">+ Add New Account</a>
+    </div>
+
+    <p id="page-message" role="status"></p>
+
+    <form id="account-filters" class="filter-bar" role="search">
+      <div class="search-box">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <label class="visually-hidden" for="keyword">Search accounts</label>
+        <input type="search" id="keyword" name="keyword" placeholder="Search by username or email...">
+      </div>
+      <label class="visually-hidden" for="filter-role">Role</label>
+      <select id="filter-role" name="role">
+        <option value="">Role: All</option>
+        <option value="Super Admin">Role: Super Admin</option>
+        <option value="Admin">Role: Admin</option>
+      </select>
+      <label class="visually-hidden" for="filter-status">Status</label>
+      <select id="filter-status" name="account_status">
+        <option value="">Status: All</option>
+        <option value="Active">Status: Active</option>
+        <option value="Suspended">Status: Suspended</option>
+      </select>
+    </form>
+
+    <div class="table-card">
+      <table class="account-table">
+        <caption class="visually-hidden">All admin accounts</caption>
+        <colgroup><col class="col-id"><col class="col-username"><col><col class="col-role"><col class="col-status"><col class="col-actions"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">USER ID</th>
+            <th scope="col">USERNAME</th>
+            <th scope="col">EMAIL ADDRESS</th>
+            <th scope="col">ACCOUNT ROLE</th>
+            <th scope="col">STATUS</th>
+            <th scope="col" class="cell-actions">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="account-list">
+        <tr><td colspan="6">Loading accounts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/account-management.js"></script>
+</body>
+</html>

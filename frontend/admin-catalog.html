@@ -1,0 +1,62 @@
+<!-- admin-catalog.html  —  หน้า Catalog โหมด admin ค้นหาและเรียงสินค้าด้วย js/catalog.js (ต้องล็อกอินผ่าน admin.js) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Product Catalog | SAITOR Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body class="admin-page" data-detail-page="admin-detail.html" data-filter-page="admin-filter.html" data-catalog-page="admin-catalog.html">
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a class="active" aria-current="page" href="admin-catalog.html">Catalog</a></li>
+        <li><a href="product-management.html">Product</a></li>
+        <li><a href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+  <main class="catalog-main">
+    <section class="catalog-heading" aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Product Catalog</h1>
+      <form id="catalog-search" class="search-row" role="search">
+        <label class="visually-hidden" for="keyword">Search products</label>
+        <input id="keyword" name="keyword" type="search" placeholder="Search by clothing keyword, category, size...">
+        <a class="filter-toggle" href="admin-filter.html" aria-label="Open product filters" title="Filter products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="btn" type="submit">Search</button>
+        <button class="btn btn-white" id="clear-search" type="button">Clear</button>
+      </form>
+    </section>
+    <section class="catalog-results" aria-labelledby="product-list-title">
+      <div class="results-toolbar">
+        <h2 id="product-list-title"><span id="result-count">Showing 0 products</span></h2>
+        <label class="sort-control" for="sort-products">Sort by:
+          <select id="sort-products" aria-label="Sort products">
+            <option value="recent">Recently Added</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </label>
+      </div>
+      <div id="product-list" class="product-grid" aria-live="polite"></div>
+      <p id="page-message" role="status" hidden></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

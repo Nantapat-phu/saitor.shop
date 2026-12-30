@@ -1,0 +1,118 @@
+<!-- product-management.html  —  รายการสินค้าของ admin ค้นหา กรอง เพิ่ม แก้ไข และลบสินค้า แถววาดจาก GET /products ด้วย js/product-management.js -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Product Management | SAITOR</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product-management.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a href="admin-catalog.html">Catalog</a></li>
+        <li><a class="active" aria-current="page" href="product-management.html">Product</a></li>
+        <li><a href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main id="product-management-page" class="product-page">
+    <div class="page-header">
+      <h1>Product Management</h1>
+      <a class="btn" href="product-add.html">+ Add New Product</a>
+    </div>
+
+    <p id="page-message" role="status" aria-live="polite"></p>
+
+    <form id="product-filters" class="product-filters" role="search">
+      <div class="filter-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+          <label class="visually-hidden" for="keyword">Search products by name or brand</label>
+          <input id="keyword" name="keyword" type="search" placeholder="Search products by name or brand...">
+          <button class="filter-icon" id="toggle-advanced-filters" type="button" aria-label="Show more filters" aria-expanded="false" aria-controls="advanced-filters">
+            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"></path></svg>
+          </button>
+        </div>
+        <label class="visually-hidden" for="status">Filter by status</label>
+        <select id="status" name="product_status">
+          <option value="">Status: All</option>
+          <option value="Active">Status: Active</option>
+          <option value="Inactive">Status: Inactive</option>
+        </select>
+      </div>
+      <section id="advanced-filters" class="advanced-filters" aria-label="More product filters" hidden>
+        <div class="advanced-filter-grid">
+          <div>
+            <label for="brand-name-filter">Brand name</label>
+            <input id="brand-name-filter" name="brand_name" list="brand-name-filter-options" type="text"><datalist id="brand-name-filter-options"><option value="No brand"></option><option value="Gildan"></option><option value="Stussy"></option><option value="Kito"></option></datalist>
+          </div>
+          <div>
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category">
+              <option value="">Select Category</option><option>Vintage</option><option>Streetwear</option><option>Casual</option><option>Y2K</option>
+            </select>
+          </div>
+          <div>
+            <label for="color-filter">Color</label>
+            <input id="color-filter" name="color" list="color-filter-options" type="text"><datalist id="color-filter-options"><option value="Olive"></option><option value="Black"></option><option value="White"></option><option value="Blue"></option></datalist>
+          </div>
+          <div>
+            <label for="price-min-filter">Price Range</label>
+            <div class="price-range-fields">
+              <input id="price-min-filter" name="min_price" type="number" min="0" step="0.01" placeholder="Min" aria-label="Minimum price">
+              <input id="price-max-filter" name="max_price" type="number" min="0" step="0.01" placeholder="Max" aria-label="Maximum price">
+            </div>
+          </div>
+          <div>
+            <label for="size-filter">Size</label>
+            <select id="size-filter" name="size">
+              <option value="">Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option>
+              <option>XL</option><option>XXL</option>
+            </select>
+          </div>
+          <div class="rating-filter">
+            <label for="rating-filter">Rating</label>
+            <div class="rating-range">
+              <span aria-hidden="true">1 ★</span>
+              <input id="rating-filter" name="min_rating" type="range" min="1" max="5" step="0.1" value="1">
+              <span aria-hidden="true">5 ★</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <div class="table-card">
+      <table class="product-table">
+        <caption class="visually-hidden">Products</caption>
+        <colgroup><col class="col-id"><col><col class="col-brand"><col class="col-category"><col class="col-size"><col class="col-color"><col class="col-price"><col class="col-rating"><col class="col-status"><col class="col-actions"></colgroup>
+        <thead><tr>
+          <th scope="col">PRODUCT ID</th><th scope="col">PRODUCT NAME</th><th scope="col">BRAND</th>
+          <th scope="col">CATEGORY</th><th scope="col">SIZE</th><th scope="col">COLOR</th>
+          <th scope="col">PRICE</th><th scope="col">RATING</th><th scope="col">STATUS</th><th scope="col" class="cell-actions">ACTIONS</th>
+        </tr></thead>
+        <tbody id="product-list"><tr><td colspan="10">Loading products…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/product-management.js"></script>
+</body>
+</html>

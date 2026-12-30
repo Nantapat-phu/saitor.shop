@@ -1,0 +1,137 @@
+<!-- admin-home.html  —  หน้าแรกโหมด admin (เนื้อหาเหมือน home.html + navbar admin, ต้องล็อกอินผ่าน admin.js) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+
+  <title>Home | SAITOR Admin</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body class="admin-page" data-detail-page="admin-detail.html" data-filter-page="admin-filter.html" data-catalog-page="admin-catalog.html">
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <symbol id="image-icon" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1.5" />
+      <path d="M21 15l-5-5L5 21" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a class="active" aria-current="page" href="admin-home.html">Home</a></li>
+        <li><a href="admin-catalog.html">Catalog</a></li>
+        <li><a href="product-management.html">Product</a></li>
+        <li><a href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="home-main">
+
+    <section class="hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="home-container hero-grid">
+
+        <div class="hero-content">
+          <p class="section-label">SECOND-HAND FASHION</p>
+          <h1 id="hero-title">Pre-loved clothes, ready for a second story</h1>
+          <p class="hero-text">
+            SAITOR is a second-hand clothing shop for students and anyone who loves
+            vintage, streetwear, casual and Y2K style. Every piece is checked by our team,
+            graded by condition and given a rating before it goes on the rack.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="admin-catalog.html" class="btn">Explore Catalog</a>
+          </div>
+
+          <ul class="hero-points">
+            <li>Condition checked</li>
+            <li>Fair prices</li>
+            <li>One of a kind</li>
+          </ul>
+        </div>
+
+        <figure class="hero-image image-placeholder" id="hero-image">
+          <svg class="image-icon" aria-hidden="true"><use href="#image-icon"></use></svg>
+          <figcaption>Loading image…</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section class="featured-section" id="featured-products" aria-labelledby="featured-title">
+      <div class="home-container">
+
+        <div class="featured-header">
+          <div>
+            <p class="section-label">FEATURED RELEASES</p>
+            <h2 id="featured-title">Picked by our team</h2>
+          </div>
+          <a href="admin-catalog.html" class="view-all">View All Products</a>
+        </div>
+
+        <p id="page-message" role="status" hidden></p>
+
+        <div id="featured-list" class="product-grid" aria-live="polite">
+          <p class="empty-text">Loading products…</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="about-section" id="about-store" aria-labelledby="about-title">
+      <div class="home-container about-grid">
+
+        <figure class="about-image image-placeholder" id="about-image">
+          <svg class="image-icon" aria-hidden="true"><use href="#image-icon"></use></svg>
+          <figcaption>Loading image…</figcaption>
+        </figure>
+
+        <div class="about-content">
+          <p class="section-label">ABOUT OUR STORE</p>
+          <h2 id="about-title">Second-hand, first choice</h2>
+          <p>
+            Fast fashion throws away millions of wearable clothes every year. SAITOR gives
+            those clothes a second life: we collect good pieces, clean them and list them
+            with honest details so you know exactly what you are buying.
+          </p>
+          <p>
+            Each item shows its brand, size, colour and condition (Like New, Good, Fair or Poor),
+            plus a team rating from 0 to 5. Photos are our own; when an image comes
+            from another source, its credit is shown on the product page.
+          </p>
+          <p>
+            Browse by keyword, category, size, price or rating in the catalog, and open any
+            product to see every photo and the full description.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

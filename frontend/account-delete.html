@@ -1,0 +1,99 @@
+<!-- account-delete.html  —  ยืนยันการลบบัญชี (หน้ารายการจางลง + กล่องยืนยัน) ลบด้วย js/account-delete.js ทำตาม wireframe -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Delete Account | SAITOR Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/account-management.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a href="admin-catalog.html">Catalog</a></li>
+        <li><a href="product-management.html">Product</a></li>
+        <li><a class="active" aria-current="page" href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main id="account-management-page" class="account-page" aria-hidden="true">
+    <div class="page-header">
+      <h1>Account Management</h1>
+      <a class="btn" href="account-add.html">+ Add New Account</a>
+    </div>
+
+    <p id="page-message" role="status"></p>
+
+    <form id="account-filters" class="filter-bar" role="search">
+      <div class="search-box">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <label class="visually-hidden" for="keyword">Search accounts</label>
+        <input type="search" id="keyword" name="keyword" placeholder="Search by username or email...">
+      </div>
+      <label class="visually-hidden" for="filter-role">Role</label>
+      <select id="filter-role" name="role">
+        <option value="">Role: All</option>
+        <option value="Super Admin">Role: Super Admin</option>
+        <option value="Admin">Role: Admin</option>
+      </select>
+      <label class="visually-hidden" for="filter-status">Status</label>
+      <select id="filter-status" name="account_status">
+        <option value="">Status: All</option>
+        <option value="Active">Status: Active</option>
+        <option value="Suspended">Status: Suspended</option>
+      </select>
+    </form>
+
+    <div class="table-card">
+      <table class="account-table">
+        <caption class="visually-hidden">All admin accounts</caption>
+        <colgroup><col class="col-id"><col class="col-username"><col><col class="col-role"><col class="col-status"><col class="col-actions"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">USER ID</th>
+            <th scope="col">USERNAME</th>
+            <th scope="col">EMAIL ADDRESS</th>
+            <th scope="col">ACCOUNT ROLE</th>
+            <th scope="col">STATUS</th>
+            <th scope="col" class="cell-actions">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="account-list">
+        <tr><td colspan="6">Loading accounts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <div class="delete-overlay" aria-hidden="true"></div>
+  <section class="delete-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-text">
+    <svg class="delete-icon" viewBox="0 0 77 77" fill="none" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="currentColor"/><path d="M5 63c0-12 11-20 25-20s25 8 25 20v4H5z" fill="currentColor"/><path d="m50 20 18 18m0-18L50 38" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    <h2 id="delete-title">Delete this Account?</h2>
+    <p id="delete-target" class="delete-target"></p>
+    <p id="delete-text">This account cannot be recovered once deleted.<br>A new account must be created to regain access.</p>
+    <p id="delete-message" class="delete-message" role="alert"></p>
+    <p class="delete-message super-admin-note">Only a Super Admin can delete accounts.</p>
+    <div class="delete-actions">
+      <a class="btn-cancel" href="account-management.html">Cancel</a>
+      <button type="button" class="btn-delete-confirm super-admin-only" id="delete-account-button" disabled>Delete Account</button>
+    </div>
+  </section>
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/account-management.js"></script>
+  <script src="js/account-delete.js"></script>
+</body>
+</html>

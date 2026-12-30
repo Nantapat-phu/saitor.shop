@@ -1,0 +1,244 @@
+/* =========================================
+   login.css  —  CSS เฉพาะหน้า Admin Login (login.html)
+   ใช้คู่กับ css/style.css (ของกลาง)
+   ========================================= */
+
+
+/* ---------- 1. Header ---------- */
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--gray-dark) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-home:hover {
+  color: var(--black) !important;
+}
+
+.back-home span {
+  font-size: 20px;
+}
+
+
+/* ---------- 2. Main Layout ---------- */
+
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  min-height: calc(100vh - 72px - 66px);
+  padding: 0;
+}
+
+
+/* ---------- 3. Left Section ---------- */
+
+.login-left {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 48px 24px;
+  background-color: var(--gray-bg);
+}
+
+
+/* ---------- 4. Login Card ---------- */
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+
+  padding: 40px;
+
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+.login-card h1 {
+  margin: 0 0 26px;
+
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--black);
+}
+
+
+/* ---------- 5. Form ---------- */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.form-group input {
+  display: block;
+  width: 100%;
+  height: 40px;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+
+  background-color: var(--white);
+  font-family: var(--font-main);
+  font-size: 14px;
+}
+
+.form-group input::placeholder {
+  color: var(--gray);
+}
+
+.form-group input:focus {
+  outline: 2px solid var(--gray-dark);
+  outline-offset: 1px;
+}
+
+
+/* ---------- 6. Forgot Password ---------- */
+
+.forgot-password {
+  margin: 24px 0 34px;
+  padding-left: 8px;
+
+  border-left: 4px solid var(--gray-border);
+  border-radius: 4px;
+}
+
+.forgot-password h2 {
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.forgot-password p {
+  margin: 0;
+
+  font-size: 14px;
+  color: #333333;
+}
+
+
+/* ---------- 7. Login Button ---------- */
+
+.login-button {
+  display: block;
+  width: 100%;
+  height: 44px;
+
+  padding: 10px 16px;
+
+  background-color: var(--black);
+  color: var(--white);
+
+  border: 1px solid var(--black);
+  border-radius: 4px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background-color: #253047;
+}
+
+
+/* ---------- 8. Right Hero Section ---------- */
+
+.login-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: var(--gray-light);
+}
+
+.hero-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+  margin: 0;
+
+  color: var(--gray);
+  text-align: center;
+}
+
+.hero-placeholder figcaption {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+
+/* ---------- 10. Responsive ---------- */
+
+@media (max-width: 800px) {
+
+  .login-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .login-left {
+    padding: 64px 20px;
+  }
+
+  .login-card {
+    max-width: 400px;
+    padding: 32px 24px;
+  }
+
+  .login-right {
+    min-height: 240px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .site-header {
+    gap: 12px;
+  }
+
+  .back-home {
+    font-size: 12px;
+  }
+
+  .login-left {
+    padding: 40px 16px;
+  }
+}
+
+
+/* ข้อความแจ้งผลการล็อกอิน */
+.login-message {
+  min-height: 20px;
+  margin: 0 0 12px;
+  color: #b42318;
+  font-size: 14px;
+}

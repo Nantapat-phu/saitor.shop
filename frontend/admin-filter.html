@@ -1,0 +1,106 @@
+<!-- admin-filter.html  —  หน้า Filter โหมด admin ค้นหาสินค้าตามเกณฑ์ด้วย js/filter.js (ต้องล็อกอินผ่าน admin.js) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Filtered Catalog | SAITOR Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/filter.css">
+</head>
+<body class="admin-page" data-detail-page="admin-detail.html" data-filter-page="admin-filter.html" data-catalog-page="admin-catalog.html">
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a class="active" aria-current="page" href="admin-catalog.html">Catalog</a></li>
+        <li><a href="product-management.html">Product</a></li>
+        <li><a href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+  <main class="filter-main">
+    <section class="filter-heading" aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Product Catalog</h1>
+      <form id="filter-search" class="search-row" role="search">
+        <label class="visually-hidden" for="keyword">Search products</label>
+        <input id="keyword" name="keyword" type="search" placeholder="Search by clothing keyword, category, size...">
+        <a class="filter-toggle" id="filter-close" href="admin-catalog.html" aria-label="Close product filters" title="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="btn" type="submit">Search</button>
+        <a class="btn btn-white" href="admin-catalog.html">Clear</a>
+      </form>
+      <form id="product-filters" class="filter-panel" aria-label="Product filters">
+        <div class="filter-field">
+          <label for="brand">Brand name</label>
+          <select id="brand" name="brand_name">
+            <option value="">Select Brand</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Select Category</option>
+            <option>Vintage</option>
+            <option>Streetwear</option>
+            <option>Casual</option>
+            <option>Y2K</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="color">Color</label>
+          <select id="color" name="color">
+            <option value="">Select Color</option>
+          </select>
+        </div>
+        <fieldset class="filter-field price-field">
+          <legend>Price Range</legend>
+          <label class="visually-hidden" for="min-price">Minimum price</label>
+          <input id="min-price" name="min_price" type="number" min="0" placeholder="Min">
+          <span aria-hidden="true">–</span>
+          <label class="visually-hidden" for="max-price">Maximum price</label>
+          <input id="max-price" name="max_price" type="number" min="0" placeholder="Max">
+        </fieldset>
+        <div class="filter-field">
+          <label for="size">Size</label>
+          <select id="size" name="size">
+            <option value="">Select Size</option>
+            <option>XS</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+        </div>
+        <div class="filter-field rating-field">
+          <label for="rating">Rating</label>
+          <div class="rating-control">
+            <span>1 ★</span>
+            <input id="rating" name="min_rating" type="range" min="1" max="5" step="0.5" value="1">
+            <span>5 ★</span>
+          </div>
+        </div>
+      </form>
+    </section>
+    <section class="catalog-results" aria-labelledby="filtered-products-title">
+      <div class="results-toolbar"><h2 id="filtered-products-title"><span id="result-count">Showing 0 products</span></h2>
+        <label class="sort-control" for="sort-products">Sort by: <select id="sort-products"><option value="recent">Recently Added</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="rating">Top Rated</option></select></label>
+      </div>
+      <div id="product-list" class="product-grid" aria-live="polite"></div>
+      <p id="page-message" role="status" hidden></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

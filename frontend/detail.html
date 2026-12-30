@@ -1,0 +1,100 @@
+<!-- detail.html  —  รายละเอียดสินค้า 1 ชิ้น แสดงด้วย js/detail.js -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | SAITOR</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <meta name="referrer" content="no-referrer">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="home.html">SAITOR</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a class="active" aria-current="page" href="catalog.html">Catalog</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="admin-login" href="login.html">Admin Login
+        <svg class="login-icon" viewBox="0 0 18 18" aria-hidden="true">
+          <path fill="currentColor" d="M5 2h9a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5z"/>
+          <path d="M2 9h8m-3-3 3 3-3 3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="home.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="catalog.html">Catalog</a>
+      <span aria-hidden="true">›</span>
+      <span id="breadcrumb-product">Product</span>
+    </nav>
+
+    <p id="page-message" role="status" hidden></p>
+
+    <article class="product-detail" aria-labelledby="product-name">
+      <section class="product-gallery" aria-label="Product images">
+        <div class="primary-image-wrap">
+          <img id="primary-image" class="primary-image" alt="Product photo">
+          <!-- หัวใจแสดง favorite_status ที่ admin ตั้งไว้ ไม่ใช่ปุ่มกด -->
+          <span id="product-favorite" class="detail-favorite" aria-label="Available">♡</span>
+          <span id="image-placeholder" class="image-placeholder" aria-hidden="true">▧<small>Primary Product Image</small></span>
+        </div>
+        <p id="image-credit" class="image-credit" hidden></p>
+        <div id="thumbnail-list" class="thumbnail-list" aria-label="Additional product images">
+          <div class="thumbnail-placeholder" aria-label="Secondary product image 1">▧<small>Secondary Product Image 1</small></div>
+          <div class="thumbnail-placeholder" aria-label="Secondary product image 2">▧<small>Secondary Product Image 2</small></div>
+          <div class="thumbnail-placeholder" aria-label="Secondary product image 3">▧<small>Secondary Product Image 3</small></div>
+          <div class="thumbnail-placeholder" aria-label="Secondary product image 4">▧<small>Secondary Product Image 4</small></div>
+        </div>
+      </section>
+
+      <section class="product-info" aria-label="Product information">
+        <p id="product-brand" class="product-brand">Brand Name</p>
+        <h1 id="product-name">Product Name</h1>
+        <div class="product-meta">
+          <span id="product-category" class="badge badge-category">Category</span>
+          <span id="product-rating">★ X.X / 5.0 Rating</span>
+        </div>
+        <p id="product-price" class="product-price">฿XX.XX</p>
+
+        <section class="size-section" aria-labelledby="available-sizes-title">
+          <h2 id="available-sizes-title">Available sizes</h2>
+          <!-- ปุ่ม size ตาม wireframe: ไฮไลต์ size ของสินค้าชิ้นนี้ (สินค้ามือสองมีชิ้นเดียว จึงกดเปลี่ยนไม่ได้) -->
+          <div id="product-size" class="size-options" aria-label="Sizes. The highlighted size is this item's size.">
+            <span>XS</span><span>S</span><span class="selected" aria-current="true">M</span><span>L</span><span>XL</span>
+          </div>
+          <details class="size-guide">
+            <summary>Size guide</summary>
+            <p>Each second-hand item comes in one size only. The highlighted size is this item's size. Check the description for notes on fit.</p>
+          </details>
+        </section>
+
+        <section class="condition-section" aria-labelledby="condition-title">
+          <h2 id="condition-title">Condition</h2>
+          <p id="product-condition">—</p>
+        </section>
+
+        <section class="description-section" aria-labelledby="description-title">
+          <h2 id="description-title">DESCRIPTION</h2>
+          <p id="product-description">Product description</p>
+        </section>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

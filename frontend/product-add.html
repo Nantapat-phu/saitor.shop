@@ -1,0 +1,88 @@
+<!-- product-add.html  —  หน้า Add Product ส่ง POST /products ด้วย js/product-add.js -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Add Product | SAITOR</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product-form.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a href="admin-catalog.html">Catalog</a></li>
+        <li><a class="active" aria-current="page" href="product-management.html">Product</a></li>
+        <li><a href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main id="product-add-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol><li><a href="admin-home.html">Home</a></li><li><a href="product-management.html">Product Management</a></li><li aria-current="page">Add New Product</li></ol>
+    </nav>
+    <h1>Add New Product</h1>
+    <p id="page-message" role="status" aria-live="polite"></p>
+    <form id="product-form" class="form-grid product-form">
+      <div class="field-product-name"><label for="product-name">Product Name</label><input id="product-name" name="product_name" type="text" maxlength="150" required placeholder="Enter product name"></div>
+      <div class="field-brand-name"><label for="brand-name">Brand</label>
+        <input id="brand-name" name="brand_name" type="text" list="brand-name-options" required maxlength="100" placeholder="Enter brand"><datalist id="brand-name-options"><option value="No brand"></option><option value="Gildan"></option><option value="Stussy"></option><option value="Kito"></option><option value="Nike"></option><option value="Adidas"></option></datalist>
+      </div>
+      <div class="field-category"><label for="product-category">Category</label>
+        <select id="product-category" name="category" required><option value="" disabled selected>Select category</option><option>Vintage</option><option>Streetwear</option><option>Casual</option><option>Y2K</option></select>
+      </div>
+      <div class="field-size"><label for="product-size">Size</label>
+        <select id="product-size" name="size" required><option value="" disabled selected>Select Size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+      </div>
+      <div class="field-color"><label for="product-color">Color</label>
+        <input id="product-color" name="color" type="text" list="product-color-options" required maxlength="100" placeholder="Enter color"><datalist id="product-color-options"><option value="Black"></option><option value="White"></option><option value="Olive"></option><option value="Blue"></option><option value="Brown"></option></datalist>
+      </div>
+      <div class="field-condition"><label for="product-condition">Condition</label>
+        <select id="product-condition" name="condition" required><option value="" disabled selected>Select condition</option><option>Like New</option><option>Good</option><option>Fair</option><option>Poor</option></select>
+      </div>
+      <div class="field-price"><label for="product-price">Price (THB)</label><input id="product-price" name="price" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+      <div class="field-rating"><label for="product-rating">Rating (team score)</label><input id="product-rating" name="rating" type="number" required min="0" max="5" step="0.1" placeholder="— / 5.0"></div>
+      <div class="field-description"><label for="product-description">Description</label><textarea id="product-description" name="description" rows="4" maxlength="500" placeholder="Enter product description"></textarea></div>
+      <div class="field-status"><label for="product-status">Product status</label><select id="product-status" name="product_status"><option>Active</option><option>Inactive</option></select></div>
+      <div class="field-favorite"><label for="favorite-status">Favorite status</label><select id="favorite-status" name="favorite_status"><option>Available</option><option>Favorited</option></select></div>
+      <fieldset class="full-width image-fields">
+        <legend>Product Images</legend>
+        <div class="image-credit-field">
+          <label for="image-link">Main image URL</label>
+          <input id="image-link" name="image_link" type="url" required placeholder="https://example.com/image.jpg" aria-describedby="image-url-help">
+          <small id="image-url-help">Add the main image link.</small>
+          <label for="image-credit">Image credit</label>
+          <input id="image-credit" name="image_credit" type="text" maxlength="255" aria-describedby="image-credit-help" placeholder="Source credit (leave blank for team images)">
+          <small id="image-credit-help">Required for images that are not owned by the SAITOR group.</small>
+        </div>
+        <details class="secondary-images"><summary>Secondary images (up to 4)</summary><div class="secondary-image-fields"><div><label for="secondary-1">Secondary image 1 URL</label><input id="secondary-1" name="secondary_link_1" type="url"><label for="secondary-credit-1">Image credit (optional for team images)</label><input id="secondary-credit-1" name="secondary_credit_1" maxlength="255" type="text"></div>
+<div><label for="secondary-2">Secondary image 2 URL</label><input id="secondary-2" name="secondary_link_2" type="url"><label for="secondary-credit-2">Image credit (optional for team images)</label><input id="secondary-credit-2" name="secondary_credit_2" maxlength="255" type="text"></div>
+<div><label for="secondary-3">Secondary image 3 URL</label><input id="secondary-3" name="secondary_link_3" type="url"><label for="secondary-credit-3">Image credit (optional for team images)</label><input id="secondary-credit-3" name="secondary_credit_3" maxlength="255" type="text"></div>
+<div><label for="secondary-4">Secondary image 4 URL</label><input id="secondary-4" name="secondary_link_4" type="url"><label for="secondary-credit-4">Image credit (optional for team images)</label><input id="secondary-credit-4" name="secondary_credit_4" maxlength="255" type="text"></div></div></details>
+      </fieldset>
+      <div class="form-buttons full-width">
+        <a class="btn btn-white" href="product-management.html">Cancel</a>
+        <button class="btn" type="submit">Add Product</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/product-form.js"></script>
+  <script src="js/product-add.js"></script>
+</body>
+</html>

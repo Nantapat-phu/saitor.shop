@@ -1,0 +1,478 @@
+/* =====================================================
+   style.css  —  CSS ส่วนกลางของ SAITOR
+   ทุกหน้าต้อง link ไฟล์นี้ก่อน css ของหน้าตัวเอง
+   ===================================================== */
+
+
+/* ---------- 1. ตัวแปรสี (เอามาจาก wireframe) ---------- */
+:root {
+  --black: #111827;        /* ตัวหนังสือหลัก, ปุ่มหลัก */
+  --gray-dark: #4b5563;    /* ตัวหนังสือรอง */
+  --gray: #9ca3af;         /* placeholder */
+  --gray-border: #d1d5db;  /* ขอบช่อง input */
+  --gray-line: #e5e7eb;    /* ขอบการ์ด, เส้นแบ่ง */
+  --gray-light: #f3f4f6;   /* หัวตาราง, พื้นรูปสินค้า */
+  --gray-bg: #f9fafb;      /* พื้นกล่องค้นหา, footer */
+  --white: #ffffff;
+
+  --green-bg: #def7ec;     /* badge Active */
+  --green-text: #03543f;
+  --red-bg: #fde8e8;       /* badge Suspended */
+  --red-text: #9b1c1c;
+  --red: #ef4444;          /* ปุ่ม Delete ในตาราง */
+  --red-dark: #c10000;     /* ปุ่มยืนยันลบใน pop-up */
+
+  --font-main: "Geist", "Noto Sans Thai", Arial, sans-serif;
+  --font-logo: "Oswald", Impact, sans-serif;
+}
+
+
+/* ---------- 2. Element selector (ค่าพื้นฐานของทั้งเว็บ) ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 14px;
+  color: var(--black);
+  background-color: var(--white);
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+  background-color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+
+/* ลูกศรของ dropdown ห่างจากขอบขวา 12px ทุกหน้า (ตาม wireframe) */
+select {
+  padding-right: 36px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%234b5563' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 12px center / 12px;
+  appearance: none;
+  cursor: pointer;
+}
+
+
+/* ---------- 3. Header, navbar, main, footer ---------- */
+/* navbar สูง 72px เท่ากันทุกหน้า (ตาม wireframe) ห้าม override ในไฟล์ css ของหน้า */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 72px;
+  padding: 0 64px;
+  border-bottom: 1px solid var(--gray-line);
+  background-color: var(--white);
+  font-size: 14px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-logo);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: none;
+}
+
+/* ป้ายสีดำคำว่า ADMIN ข้างโลโก้ */
+.admin-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-main);
+  font-size: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--gray-dark);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--black);
+}
+
+/* ลิงก์ของหน้าที่เปิดอยู่ ให้ใส่ class="active" */
+.nav-links a.active {
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ส่วนขวาสุดของ navbar (Admin Login หรือ ชื่อ admin + Logout) */
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ไอคอนประตูข้างคำว่า Admin Login */
+.login-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.nav-right a {
+  color: var(--black);
+}
+
+/* ชื่อ admin ที่ล็อกอินอยู่ */
+#admin-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main {
+  padding: 48px 64px;
+}
+
+/* footer เล็ก ข้อความอยู่ตรงกลาง ใช้ประโยคเดียวกันทุกหน้า */
+footer {
+  padding: 24px 64px;
+  border-top: 1px solid var(--gray-line);
+  background-color: var(--gray-bg);
+  color: var(--gray-dark);
+  font-size: 12px;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ID selector: กล่องแสดงข้อความแจ้งเตือนของแต่ละหน้า */
+#page-message {
+  margin-bottom: 16px;
+  color: var(--red-text);
+}
+
+
+/* ---------- 4. ปุ่ม ---------- */
+/* <button class="btn">Save</button>              = ปุ่มดำ
+   <button class="btn btn-white">Cancel</button>  = ปุ่มขาว
+   <button class="btn btn-danger">Delete</button> = ปุ่มลบขอบแดง
+   <button class="btn btn-small">Edit</button>    = ปุ่มเล็กในตาราง */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--black);
+  border-radius: 4px;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-white {
+  border-color: var(--gray-border);
+  background-color: var(--white);
+  color: var(--gray-dark);
+}
+
+.btn-danger {
+  border-color: var(--red);
+  background-color: var(--white);
+  color: var(--red);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+
+/* ---------- 5. การ์ดสินค้า ---------- */
+/* ใส่การ์ดไว้ใน <div class="product-grid"> เพื่อเรียง 4 ใบต่อแถว */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  border: 1px solid var(--gray-line);
+  border-radius: 6px;
+  overflow: hidden;
+  color: var(--black);
+  text-decoration: none;
+}
+
+/* กรอบรูปสูงคงที่ทุกการ์ด รูปจริงย่อให้อยู่ในกรอบทั้งรูป (ไม่ตัดขอบ ไม่ล้นกรอบ) ด้านข้างเป็นพื้นเทา */
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background-color: var(--gray-light);
+}
+
+.product-card .no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  background-color: var(--gray-light);
+  color: var(--gray);
+}
+
+.product-card .card-body {
+  padding: 16px;
+}
+
+.product-card .brand,
+.product-card .size {
+  font-size: 11px;
+  color: var(--gray-dark);
+}
+
+.product-card .name {
+  margin: 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.product-card .price {
+  font-weight: 700;
+}
+
+.product-card .card-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+/* แถวบนสุดของแถบข้อความ: ป้าย category ซ้าย, หัวใจขวา (ไม่ทับรูป) */
+.product-card .card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.favorite {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--black);
+}
+
+/* ---------- 6. ตาราง (หน้า Product / Account Management) ---------- */
+.data-table {
+  width: 100%;
+  border: 1px solid var(--gray-line);
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  padding: 12px 20px;
+  background-color: var(--gray-light);
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--gray-line);
+  color: var(--gray-dark);
+}
+
+
+/* ---------- 7. Badge สถานะ ---------- */
+/* renderBadge() ใน components.js จะเลือก class ให้เอง */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--gray-line);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-active {
+  background-color: var(--green-bg);
+  color: var(--green-text);
+}
+
+.badge-suspended {
+  background-color: var(--red-bg);
+  color: var(--red-text);
+}
+
+/* badge หมวดหมู่บนการ์ดสินค้า (ขอบซ้ายตรงกับข้อความอื่นในการ์ด) */
+.badge-category {
+  background-color: var(--gray-light);
+  color: var(--gray-dark);
+  font-weight: 600;
+}
+
+
+/* ---------- 8. ฟอร์ม 2 คอลัมน์ (หน้า Add / Edit) ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 40px;
+  padding: 40px;
+  border: 1px solid var(--gray-line);
+  border-radius: 12px;
+}
+
+.form-grid label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* ช่องที่ต้องการกินเต็มแถว */
+.form-grid .full-width {
+  grid-column: 1 / 3;
+}
+
+/* แถวปุ่ม Cancel / Save ชิดขวา */
+.form-buttons {
+  grid-column: 1 / 3;
+  text-align: right;
+}
+
+
+/* ---------- 9. Pop-up ยืนยันลบ ---------- */
+/* openConfirmModal() ใน components.js สร้างกล่องนี้ให้เอง */
+.modal {
+  width: 500px;
+  max-width: 90%;
+  padding: 32px;
+  border: none;
+  border-radius: 22px;
+  text-align: center;
+}
+
+/* พื้นหลังสีเข้มด้านหลัง pop-up */
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal .modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.modal .btn-confirm {
+  border-color: var(--red-dark);
+  background-color: var(--red-dark);
+  color: var(--white);
+}
+
+
+/* ---------- 10. กล่องตัวกรอง (หน้า Catalog / Product Management) ---------- */
+.filter-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  padding: 16px;
+  border: 1px solid var(--gray-line);
+  border-radius: 14px;
+}
+
+.filter-panel label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-dark);
+}
+
+
+/* ---------- 11. จอเล็ก (มือถือ) ---------- */
+@media (max-width: 800px) {
+  .site-header,
+  main,
+  footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    gap: 16px;
+    height: auto;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  /* เมนูลงไปอยู่แถวที่สองเต็มความกว้าง (โลโก้ + ส่วนขวาอยู่แถวแรก)
+     กัน navbar admin ที่มี 5 เมนูล้นจอมือถือ (หน้า login ใช้ nav.nav-right จึงไม่โดน) */
+  .site-header > nav:not(.nav-right) {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid,
+  .filter-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid .full-width,
+  .form-buttons {
+    grid-column: auto;
+  }
+}

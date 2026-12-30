@@ -1,0 +1,111 @@
+/* =====================================================
+   detail.css  —  CSS เฉพาะหน้า Detail (detail.html และ admin-detail.html)
+   จัด layout และการแสดงผลตามขนาดหน้าจอ ใช้คู่กับ css/style.css (ของกลาง)
+   ===================================================== */
+.detail-main { min-height: 540px; padding: 18px 5% 56px; }
+.admin-login { text-decoration: none; }
+.login-icon { display: block; width: 18px; height: 18px; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--gray-dark); font-size: 12px; }
+.breadcrumb a { color: inherit; text-decoration: none; }
+.product-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; max-width: 1216px; margin: 0 auto; }
+.product-gallery { min-width: 0; }
+/* กรอบรูปสูงคงที่ รูปจริงย่อให้อยู่ในกรอบทั้งรูป ด้านข้างเป็นพื้นเทา (แบบเดียวกับการ์ดสินค้า) */
+.primary-image-wrap { position: relative; display: grid; place-items: center; height: 520px; overflow: hidden; border: 1px dashed var(--gray-border); background: var(--gray-light); }
+.primary-image { position: absolute; inset: 0; display: none; width: 100%; height: 100%; object-fit: contain; }
+.primary-image.is-visible { display: block; }
+.image-placeholder { display: grid; justify-items: center; gap: 8px; color: var(--gray); font-size: 0; }
+.image-placeholder::before, .thumbnail-placeholder::before { width: 24px; height: 24px; content: ""; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m4 18 6-6 4 4 3-3 3 3'/%3E%3C/svg%3E"); }
+.image-placeholder small { font-size: 11px; }
+.image-placeholder[hidden] { display: none; }
+.detail-favorite { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--gray-line); border-radius: 4px; background: var(--white); color: var(--gray-dark); font-size: 19px; }
+.thumbnail-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.thumbnail-button { display: block; height: 120px; padding: 0; overflow: hidden; border: 1px solid var(--gray-line); background: var(--gray-light); color: var(--gray); cursor: pointer; }
+.thumbnail-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.thumbnail-placeholder { display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; height: 120px; overflow: hidden; border: 1px dashed var(--gray-border); background: var(--gray-light); color: var(--gray); font-size: 0; }
+.thumbnail-placeholder::before { width: 20px; height: 20px; }
+.thumbnail-placeholder small { max-width: 100%; font-size: 8px; text-align: center; white-space: nowrap; }
+.product-info { min-width: 0; padding-top: 2px; }
+.product-brand { margin: 0 0 4px; color: var(--gray-dark); font-size: 12px; }
+.product-info h1 { font-size: 30px; }
+.product-meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; }
+.product-price { margin: 24px 0 18px; font-size: 23px; font-weight: 800; }
+.size-section h2, .condition-section h2 { margin: 0 0 8px; font-size: 12px; }
+.size-options { display: flex; gap: 8px; }
+.size-options button { min-width: 40px; padding: 8px; border: 1px solid var(--gray-border); border-radius: 3px; background: var(--white); color: var(--black); cursor: pointer; }
+.size-options button.selected { border-color: var(--black); background: var(--black); color: var(--white); }
+.size-guide { display: inline-block; margin-top: 8px; color: var(--gray-dark); font-size: 11px; }
+.condition-section { margin-top: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--gray-border); }
+.condition-section p { min-height: 10px; margin: 10px 0 0; color: var(--gray-dark); font-size: 12px; }
+/* กล่อง description สูงตามความยาวข้อความ (ไม่กำหนดความสูงขั้นต่ำ) */
+.description-section { margin-top: 20px; padding: 16px; border: 1px solid var(--gray-line); }
+.description-section h2 { margin: 0 0 12px; font-size: 13px; }
+.description-section p { margin: 0; color: var(--gray-dark); font-size: 12px; line-height: 1.6; white-space: pre-line; }
+@media (max-width: 800px) {
+  .primary-image-wrap { height: 400px; }
+  .detail-main { padding-left: 20px; padding-right: 20px; }
+  .product-detail { grid-template-columns: 1fr; gap: 28px; }
+}
+
+
+/* ปุ่ม size ตาม wireframe: กรอบเทา พื้นขาว / size ของสินค้าชิ้นนี้ = ขอบดำหนา ตัวหนา */
+.size-options span {
+  min-width: 40px;
+  padding: 8px;
+  border: 1px solid var(--gray-border);
+  border-radius: 3px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 12px;
+  text-align: center;
+}
+
+.size-options span.selected {
+  padding: 7px;
+  border: 2px solid var(--black);
+  font-weight: 700;
+}
+
+/* ลิงก์ Size guide: กดแล้วแสดงคำอธิบายสั้น ๆ ด้านล่าง */
+.size-guide summary {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--gray-dark);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  list-style: none;
+}
+
+.size-guide summary::-webkit-details-marker { display: none; }
+
+.size-guide p {
+  max-width: 420px;
+  margin: 6px 0 0;
+  color: var(--gray-dark);
+  font-size: 12px;
+}
+
+/* เครดิตรูป (แสดงเฉพาะรูปที่ไม่ใช่ของร้าน) */
+.image-credit {
+  margin: 8px 0 0;
+  color: var(--gray);
+  font-size: 12px;
+}
+
+/* ซ่อนส่วนรายละเอียดเมื่อไม่พบสินค้า และซ่อนรูปย่อยเมื่อมีรูปเดียว
+   (display: grid ด้านบนทำให้ attribute hidden ไม่ทำงาน ต้องเขียนกำกับเอง) */
+.product-detail[hidden],
+.thumbnail-list[hidden] {
+  display: none;
+}
+
+/* ปุ่มกลับหน้า Catalog เมื่อไม่พบสินค้า */
+.back-to-catalog {
+  margin-bottom: 24px;
+}
+
+/* ชื่อสินค้าใน breadcrumb ตัวหนาสีดำตาม wireframe */
+#breadcrumb-product { color: var(--black); font-weight: 700; }
+
+/* คะแนนตัวหนาตาม wireframe */
+#product-rating { font-weight: 600; }

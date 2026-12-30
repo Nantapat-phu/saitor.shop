@@ -1,0 +1,99 @@
+<!-- account-add.html  —  หน้า Add New Account ส่ง POST /accounts ด้วย js/account-add.js ทำตาม wireframe -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Add New Account | SAITOR Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/account-management.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="admin-home.html" aria-label="SAITOR Admin home">SAITOR <span class="admin-tag">ADMIN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a href="admin-catalog.html">Catalog</a></li>
+        <li><a href="product-management.html">Product</a></li>
+        <li><a class="active" aria-current="page" href="account-management.html">Account</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span id="admin-name">Admin Name</span>
+      <button type="button" class="btn btn-white btn-small" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main id="account-form-page" class="account-page account-form-page">
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="admin-home.html">Home</a></li>
+        <li><a href="account-management.html">Account Management</a></li>
+        <li aria-current="page">Add New Account</li>
+      </ol>
+    </nav>
+
+    <div class="page-header">
+      <h1>Add New Account</h1>
+    </div>
+
+    <p id="page-message" role="status"></p>
+
+    <form id="account-form" class="form-card">
+      <div class="form-columns">
+        <div class="form-column">
+          <div class="form-field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="e.g. somchai" autocomplete="username" maxlength="50" required>
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="form-field">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" autocomplete="new-password" minlength="8" required>
+          </div>
+        </div>
+        <div class="form-column">
+          <div class="form-field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. somchai@example.com" autocomplete="email" maxlength="100" required>
+          </div>
+          <div class="form-field super-admin-only"><!-- เฉพาะ Super Admin เลือก role ได้ Admin ธรรมดาสร้างได้แค่บัญชี Admin -->
+            <label for="role">Account Role</label>
+            <select id="role" name="role">
+          <option value="" disabled selected>Select Role</option>
+          <option value="Super Admin">Super Admin</option>
+          <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="account-status">Status</label>
+            <select id="account-status" name="account_status" required>
+              <option value="Active" selected>Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-actions">
+        <a class="btn btn-white" href="account-management.html">Cancel</a>
+        <button type="submit" class="btn">Add Account</button>
+      </div>
+    </form>
+  </main>
+  <footer class="site-footer"><p>SAITOR · Second-hand fashion</p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/account-add.js"></script>
+</body>
+</html>
