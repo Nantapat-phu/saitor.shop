@@ -4,6 +4,10 @@
 
 A second-hand fashion shop on the web. Shoppers browse, filter and open each piece. Admins log in to add, edit and delete products and admin accounts.
 
+**[Try the demo](https://nantapat-phu.github.io/saitor.shop/)**
+
+> **Note:** the link opens a demo. It runs in your browser on 11 sample products, with drawings in place of photos. You can browse, search and filter, but nothing is for sale, nothing is saved and admin login is off. For the full project with MySQL and the admin side, follow [Run it](#run-it).
+
 Built by a team of five. I was the project manager: I planned the project, built the shared front-end base and the web service skeleton, and merged the database.
 
 ## A look around
