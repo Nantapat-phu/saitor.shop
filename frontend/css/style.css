@@ -192,6 +192,34 @@ footer p {
 }
 
 
+/* The note at the top of the online demo (js/demo/notice.js) */
+.demo-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 64px;
+  background-color: var(--black);
+  color: var(--white);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.demo-notice a {
+  margin-left: auto;
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  .demo-notice {
+    padding: 10px 16px;
+  }
+
+  .demo-notice a {
+    margin-left: 0;
+  }
+}
+
+
 /* ---------- 4. ปุ่ม ---------- */
 /* <button class="btn">Save</button>              = ปุ่มดำ
    <button class="btn btn-white">Cancel</button>  = ปุ่มขาว
