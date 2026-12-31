@@ -1,8 +1,22 @@
+![SAITOR, second-hand fashion on the web](docs/images/cover.png)
+
 # SAITOR
 
 A second-hand fashion shop on the web. Shoppers browse, filter and open each piece. Admins log in to add, edit and delete products and admin accounts.
 
 Built by a team of five. I was the project manager: I planned the project, built the shared front-end base and the web service skeleton, and merged the database.
+
+## A look around
+
+![The catalog, with search and sorting](docs/images/catalog.png)
+
+| Filter by category, price and more | One product, up close |
+| --- | --- |
+| ![The filter page](docs/images/filter.png) | ![A product page](docs/images/product.png) |
+
+| Admins manage the products | And the admin accounts |
+| --- | --- |
+| ![The product list for admins](docs/images/manage-products.png) | ![The account list for admins](docs/images/manage-accounts.png) |
 
 ## What is inside
 
