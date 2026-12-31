@@ -6,6 +6,13 @@
 // ที่อยู่ของ web service (รันที่พอร์ต 3001)
 const API_BASE = 'http://localhost:3001';
 
+// On your own computer the pages use the real web service.
+// Anywhere else (the online demo) they use the sample data in js/demo/.
+const IS_DEMO = !['localhost', '127.0.0.1'].includes(window.location.hostname);
+if (IS_DEMO) {
+  import('./demo/notice.js').then(({ showDemoNotice }) => showDemoNotice());
+}
+
 
 /*
   apiFetch(path, method, body)
@@ -30,6 +37,11 @@ const API_BASE = 'http://localhost:3001';
     const result = await apiFetch('/products', 'POST', { product_name: 'Denim jacket' });
 */
 async function apiFetch(path, method = 'GET', body = null) {
+  if (IS_DEMO) {
+    const { demoFetch } = await import('./demo/api.js');
+    return demoFetch(path, method);
+  }
+
   const options = {
     method: method,
     headers: { 'Content-Type': 'application/json' },
